@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Dashboard — Replica</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f5f9;
+    --panel:#ffffff;
+    --muted:#8b95a8;
+    --accent:#6b8cff;
+    --glass: rgba(255,255,255,0.85);
+    --radius:12px;
+    --card-shadow: 0 10px 24px rgba(20,30,60,0.04);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+    background:linear-gradient(180deg,var(--bg) 0%, #eef1f7 100%);
+    color:#14202b;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:18px;
+  }
+
+  /* slim top promo */
+  .promo{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    background:linear-gradient(90deg,#fff8fb,#f6f7ff);
+    border-radius:8px;
+    padding:8px 12px;
+    font-size:13px;
+    color:#4a4f57;
+    margin-bottom:12px;
+    border:1px solid rgba(20,30,60,0.03);
+  }
+  .promo a{color:#7a4dff;text-decoration:none;font-weight:600;margin-left:6px}
+
+  /* header */
+  header{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:12px 8px;
+    margin-bottom:18px;
+  }
+  .brand{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .brand .logo{
+    width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#4f7efb,#6ad0ff);
+    color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;
+    box-shadow: 0 8px 18px rgba(78,93,190,0.12);
+  }
+  .brand h1{font-size:16px;margin:0}
+  .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+  nav{display:flex;gap:18px;align-items:center;margin-left:18px}
+  nav a{color:#334155;text-decoration:none;font-weight:600;font-size:14px}
+  .header-right{margin-left:auto;display:flex;gap:12px;align-items:center}
+  .icon-btn{
+    width:40px;height:40px;border-radius:10px;background:var(--panel);display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(20,30,60,0.03);box-shadow:var(--card-shadow);
+  }
+  .user-chip{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:999px;background:var(--panel);
+    border:1px solid rgba(20,30,60,0.03); font-weight:600;}
+
+  /* layout grid */
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr 320px;
+    gap:18px;
+    align-items:start;
+  }
+
+  /* main column */
+  .main-col{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .panel{
+    background:var(--panel);
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow: var(--card-shadow);
+    border:1px solid rgba(20,30,60,0.03);
+  }
+
+  /* Upcoming Interviews large box */
+  .upcoming{
+    min-height:180px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .panel .panel-title{
+    display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;
+  }
+  .panel-title h2{margin:0;font-size:16px}
+  .tabs{display:flex;gap:16px;align-items:center}
+  .tab{font-size:13px;color:var(--muted);cursor:pointer;padding:6px 8px;border-radius:8px}
+  .tab.active{color:var(--accent);border-bottom:2px solid var(--accent);background:transparent}
+
+  .empty{
+    margin-top:8px;
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--muted);
+    border-radius:8px;
+    background:linear-gradient(180deg, rgba(98,110,255,0.02), rgba(98,110,255,0.01));
+    font-size:15px;
+  }
+  .empty svg{opacity:0.18;margin-bottom:6px}
+
+  /* right column small card */
+  .right-col{
+    display:flex;flex-direction:column;gap:18px;
+  }
+  .task-card{min-height:160px;display:flex;flex-direction:column;gap:10px}
+
+  .task-count{font-weight:700;color:#9aa3b6;font-size:13px}
+
+  /* lower row inside main column */
+  .lower-row{display:grid;grid-template-columns:320px 1fr;gap:18px}
+  .mention-card{min-height:160px;}
+  .mail-card{min-height:160px;overflow:auto}
+
+  /* mention list styles */
+  .mention{
+    display:flex;gap:12px;padding:10px;border-radius:8px;border-left:4px solid #8fd19a;background:linear-gradient(180deg,#ffffff,#fbfdff);
+    margin-bottom:10px;align-items:flex-start;
+  }
+  .mention .dot{width:10px;height:10px;border-radius:50%;background:#49c46b;margin-top:8px}
+  .mention .body{font-size:13px;color:#253045}
+
+  /* mails list */
+  .mail-list{display:flex;flex-direction:column;gap:8px}
+  .mail-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;border:1px solid rgba(20,30,60,0.03)}
+  .mail-left{display:flex;gap:10px;align-items:center}
+  .avatar-circle{width:36px;height:36px;border-radius:999px;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .mail-meta{font-size:13px}
+  .mail-time{font-size:12px;color:var(--muted)}
+
+  /* floating support chat */
+  .help-fab{
+    position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;
+    background:linear-gradient(135deg,#6b8cff,#7fd1ff);display:flex;align-items:center;justify-content:center;
+    box-shadow: 0 18px 40px rgba(70,100,220,0.15);color:white;font-weight:700;
+  }
+
+  /* responsive */
+  @media (max-width:1000px){
+    .grid{grid-template-columns:1fr; padding-bottom:20px}
+    .lower-row{grid-template-columns:1fr}
+    .right-col{order:3}
+  }
+</style>
+</head>
+<body>
+
+  <!-- slim promo -->
+  <div class="promo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="opacity:0.9">
+      <path d="M12 2v6" stroke="#6b4dff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 22v-6" stroke="#6b4dff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="3" stroke="#6b4dff" stroke-width="2"/>
+    </svg>
+    AI RECRUITER ACTIVATED! You've got <strong style="margin:0 6px">80 free AI recruiter credits</strong> — start screening smarter today!
+    <a href="#">Explore AI Recruiter</a>
+  </div>
+
+  <!-- header -->
+  <header>
+    <div class="brand">
+      <div class="logo">Py</div>
+      <div>
+        <h1>PyjamaHR <small style="display:block;font-weight:600;color:var(--muted);font-size:12px">PREMIUM</small></h1>
+      </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <a href="jobs.html">Jobs</a>
+      <a href="#">Talent Pool</a>
+      <a href="#" style="color:#7a4dff">AI Recruiter</a>
+    </nav>
+
+    <div class="header-right">
+      <div class="icon-btn" title="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="icon-btn" title="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0 1 18.5 14.5V11a6.002 6.002 0 0 0-4-5.659V4a2 2 0 1 0-4 0v1.341C7.67 6.165 6 8.388 6 11v3.5c0 .432-.17.847-.465 1.155L4 17h5" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <div class="user-chip">
+        Hi, Nimesa <div style="width:34px;height:34px;border-radius:8px;background:#e6f2ff;display:flex;align-items:center;justify-content:center;font-weight:700">N</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- main grid -->
+  <div class="grid">
+    <div class="main-col">
+      <!-- Upcoming Interviews -->
+      <section class="panel upcoming" aria-labelledby="upcoming-title">
+        <div class="panel-title">
+          <h2 id="upcoming-title">Upcoming Interviews</h2>
+          <div class="tabs" role="tablist">
+            <div class="tab active" role="tab">For Me</div>
+            <div class="tab" role="tab">For Others</div>
+          </div>
+        </div>
+
+        <div class="empty" aria-live="polite">
+          <div style="text-align:center">
+            <!-- faint icon -->
+            <svg width="68" height="68" viewBox="0 0 24 24" fill="none" style="display:block;margin:0 auto 8px">
+              <path d="M8 7a3 3 0 1 1 6 0" stroke="#6b7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 20c0-3 3-5 8-5s8 2 8 5" stroke="#6b7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 12l6 3 6-3" stroke="#6b7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div style="font-size:15px;color:var(--muted)">No Upcoming Interviews!</div>
+            <div style="margin-top:6px;color:var(--muted);font-size:13px">Schedule New Interviews with Candidates to see them here</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- lower row: Feedback Mentions + Mails -->
+      <div class="lower-row">
+        <aside class="panel mention-card" aria-labelledby="mentions-title">
+          <div class="panel-title">
+            <h2 id="mentions-title" style="font-size:15px">Feedback Mentions</h2>
+            <div style="font-size:13px;color:var(--muted)">Checkout mentions here</div>
+          </div>
+
+          <div style="margin-top:8px">
+            <div class="mention">
+              <div class="dot" aria-hidden="true"></div>
+              <div class="body">
+                <div style="font-weight:700;font-size:13px">Priyanka Sarda has mentioned you in Mohamed Sadham Hussain's Feedback</div>
+                <div style="font-size:13px;color:var(--muted);margin-top:6px">
+                  tapesh goyal [10130] [16903] Nimesa Technologies Candidate's assignment
+                </div>
+              </div>
+            </div>
+
+            <div class="mention">
+              <div class="dot" aria-hidden="true"></div>
+              <div class="body">
+                <div style="font-weight:700;font-size:13px">Ayesha commented on candidate's test</div>
+                <div style="font-size:13px;color:var(--muted);margin-top:6px">View the feedback for detailed notes.</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="panel mail-card" aria-labelledby="mails-title">
+          <div class="panel-title">
+            <h2 id="mails-title" style="font-size:15px">Mails</h2>
+            <div style="font-size:13px;color:var(--muted)">Actions needing your attention</div>
+          </div>
+
+          <div style="margin-top:8px" class="mail-list" role="list">
+            <div class="mail-item" role="listitem">
+              <div class="mail-left">
+                <div class="avatar-circle">NK</div>
+                <div class="mail-meta">
+                  <div style="font-weight:700">Niranjan Kulkarni</div>
+                  <div style="font-size:13px;color:var(--muted)">Re: HR Executive Assignment @Nimesa Technology</div>
+                </div>
+              </div>
+              <div class="mail-time">a year ago</div>
+            </div>
+
+            <div class="mail-item" role="listitem">
+              <div class="mail-left">
+                <div class="avatar-circle">DM</div>
+                <div class="mail-meta">
+                  <div style="font-weight:700">Dona Mariya John</div>
+                  <div style="font-size:13px;color:var(--muted)">Re: HR Executive Assignment @Nimesa Technology</div>
+                </div>
+              </div>
+              <div class="mail-time">a year ago</div>
+            </div>
+
+            <div style="margin-top:10px;text-align:right">
+              <button style="background:transparent;border:1px solid rgba(20,30,60,0.06);padding:8px 12px;border-radius:8px;font-weight:600">Open Mailbox ▸</button>
+            </div>
+          </div>
+
+        </section>
+      </div>
+
+    </div>
+
+    <!-- right column -->
+    <aside class="right-col">
+      <div class="panel task-card" aria-labelledby="tasks-title">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 id="tasks-title" style="margin:0;font-size:15px">My Tasks</h3>
+          <div class="task-count">0 Tasks</div>
+        </div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted)">
+          <div style="text-align:center">
+            <div style="font-weight:700;margin-bottom:6px">Checkout recent mails here</div>
+            <div style="font-size:13px;color:var(--muted)">Keep track of your tasks here<br>We'll notify you once we see any activity related to you that needs your action.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="min-height:120px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-weight:700">Shortcuts</div>
+          <div style="font-size:13px;color:var(--muted)">Quick actions</div>
+        </div>
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px">
+          <button style="padding:8px 10px;border-radius:8px;border:1px solid rgba(20,30,60,0.03);background:transparent">Create Job</button>
+          <button style="padding:8px 10px;border-radius:8px;border:1px solid rgba(20,30,60,0.03);background:transparent">Open Mailbox</button>
+          <button style="padding:8px 10px;border-radius:8px;border:1px solid rgba(20,30,60,0.03);background:transparent">Interview Scheduler</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- floating help button -->
+  <div class="help-fab" title="Help / Chat">
+    ?
+  </div>
+
+</body>
+</html>

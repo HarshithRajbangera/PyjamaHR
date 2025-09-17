@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Jobs Dashboard — Replica</title>
+
+<!-- Google font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --muted: #8b95a8;
+    --accent: #5b8cff;
+    --accent-2: #6ee7b7;
+    --glass: rgba(255,255,255,0.7);
+    --shadow: 0 8px 20px rgba(23,31,57,0.06);
+    --radius: 12px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, var(--bg) 0%, #f2f4f8 100%);
+    color:#1b2430;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:20px;
+  }
+
+  /* Top nav */
+  .topbar{
+    height:64px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:12px 20px;
+  }
+  .brand{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    min-width:220px;
+  }
+  .brand .logo{
+    width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#4f7efb,#6ad0ff);
+    display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;
+    box-shadow: 0 6px 16px rgba(78,93,190,0.14);
+  }
+  .brand h1{font-size:15px;margin:0}
+  .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+  .top-actions{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .pill{
+    background:var(--card);
+    border-radius:999px;
+    padding:8px 12px;
+    box-shadow: var(--shadow);
+    display:inline-flex;
+    gap:8px;
+    align-items:center;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .search{
+    min-width:260px;
+    background:rgba(255,255,255,0.8);
+    border-radius:10px;
+    padding:8px 10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid rgba(20,30,60,0.03);
+  }
+  .search input{border:0;background:transparent;outline:0;font-size:14px}
+
+  /* Layout */
+  .layout{
+    display:grid;
+    grid-template-columns:320px 1fr;
+    gap:24px;
+    margin-top:18px;
+    align-items:start;
+  }
+
+  /* Sidebar */
+  .sidebar{
+    background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.85));
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow: var(--shadow);
+    min-height:420px;
+  }
+  .create-btn{
+    display:block;
+    width:100%;
+    background:linear-gradient(90deg,#5b8cff,#7cc8ff);
+    color:white;
+    font-weight:700;
+    border-radius:10px;
+    padding:12px 14px;
+    text-align:center;
+    text-decoration:none;
+    box-shadow: 0 8px 18px rgba(91,140,255,0.18);
+    margin-bottom:18px;
+  }
+  .small-muted{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .filter-section{margin-top:6px}
+  .radio-row{display:flex;gap:12px;align-items:center;margin:8px 0}
+  .radio{
+    display:flex;align-items:center;gap:8px;font-size:14px;color:#394452;
+  }
+  .select, .input{
+    width:100%;
+    padding:10px 12px;
+    border-radius:8px;
+    margin-top:8px;
+    background:transparent;
+    border:1px solid rgba(20,30,60,0.06);
+    font-size:14px;
+  }
+  label{font-size:13px;color:var(--muted);display:block;margin-top:12px}
+
+  /* Main area */
+  .main{
+    min-height:420px;
+  }
+  .heading-row{
+    display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;
+  }
+  .title{
+    font-size:20px;font-weight:700;
+    display:flex;gap:10px;align-items:center;
+  }
+  .cards{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+
+  /* Job card */
+  .job-card{
+    background:var(--card);
+    border-radius:12px;
+    padding:18px;
+    width:calc(50% - 9px);
+    box-shadow: var(--shadow);
+    border:1px solid rgba(20,30,60,0.03);
+    min-width:320px;
+  }
+  .job-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .job-left{display:flex;gap:12px;align-items:center}
+  .job-avatar{
+    width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#ffd27a,#ffb380);
+    display:flex;align-items:center;justify-content:center;color:#344054;font-weight:700;font-size:20px;
+  }
+  .job-meta h3{margin:0;font-size:16px}
+  .job-meta p{margin:4px 0 0 0;font-size:13px;color:var(--muted)}
+
+  .job-stats{
+    display:flex;gap:24px;margin-top:14px;
+    font-size:13px;color:#374151;
+  }
+  .stat{display:flex;flex-direction:column}
+  .stat .num{font-weight:700;font-size:15px}
+
+  .card-footer{
+    display:flex;align-items:center;justify-content:space-between;margin-top:16px;
+  }
+  .add-btn{
+    background:transparent;border:none;color:var(--accent);padding:8px 12px;border-radius:8px;font-weight:600;
+    cursor:pointer;
+  }
+
+  /* small badges and icons */
+  .badge{
+    background:#fff7ed;color:#c96800;padding:6px 8px;border-radius:999px;font-size:12px;border:1px solid rgba(0,0,0,0.03);
+  }
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+  /* responsive */
+  @media (max-width:920px){
+    .layout{grid-template-columns:1fr; padding-bottom:30px}
+    .sidebar{order:2}
+    .job-card{width:100%}
+    .topbar{flex-wrap:wrap;gap:10px}
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- Top navigation -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">Py</div>
+      <div>
+        <h1>PyjamaHR <span style="font-weight:600;color:var(--muted);font-size:13px">PREMIUM</span></h1>
+        <p>AI Recruiter activated</p>
+      </div>
+    </div>
+
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:0.6">
+        <path d="M21 21l-4.35-4.35" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="11" cy="11" r="6" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <input placeholder="Search jobs, candidates..." />
+    </div>
+
+    <div class="top-actions">
+      <div class="pill">80 AI recruiter credits left</div>
+      <div class="pill">2 of 50 jobs posted</div>
+      <div style="width:44px;height:44px;border-radius:10px;background:#e6f2ff;display:flex;align-items:center;justify-content:center;font-weight:700">N</div>
+    </div>
+  </div>
+
+  <!-- Grid: sidebar + main -->
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Filters">
+      <a class="create-btn" href="#">Create New Job (48 Left)</a>
+
+      <div class="small-muted">Job Status</div>
+      <div class="radio-row">
+        <label class="radio"><input type="radio" name="status" checked> Open Jobs</label>
+        <label class="radio"><input type="radio" name="status"> Closed Jobs</label>
+      </div>
+
+      <div class="small-muted" style="margin-top:10px">AI Recruiter Status</div>
+      <div class="radio-row">
+        <label class="radio"><input type="radio" name="ai"> Active</label>
+        <label class="radio"><input type="radio" name="ai"> Inactive</label>
+      </div>
+
+      <label for="department">Department</label>
+      <select id="department" class="select">
+        <option value="">Select department</option>
+        <option>Finance</option>
+        <option>Engineering</option>
+        <option>Design</option>
+      </select>
+
+      <label>Created Date Range</label>
+      <input class="input" placeholder="Created From" />
+      <input class="input" placeholder="Created Till" style="margin-top:8px" />
+
+      <label>Location</label>
+      <select class="select">
+        <option>Select location</option>
+        <option>Bengaluru, India</option>
+        <option>Mumbai, India</option>
+      </select>
+
+      <div style="margin-top:18px;font-size:13px;color:var(--muted)">Tips: Use filters to narrow down jobs quickly.</div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <div class="heading-row">
+        <div class="title">Open Jobs <span style="font-size:13px;color:var(--muted);font-weight:600">(2)</span></div>
+
+        <div style="display:flex;gap:10px;align-items:center">
+          <div style="font-size:13px;color:var(--muted)">Sort by: Recent</div>
+          <button class="pill">Add Job</button>
+        </div>
+      </div>
+
+      <div class="cards">
+        <!-- Card 1 -->
+        <article class="job-card" role="article" aria-labelledby="job-1-title">
+          <div class="job-top">
+            <div class="job-left">
+              <div class="job-avatar">JA</div>
+              <div class="job-meta">
+                <h3 id="job-1-title">Jr. Chartered Accountant</h3>
+                <p style="color:var(--muted)">Finance • Bengaluru, India • FULLTIME • Created on: 20 Aug, 2025</p>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+              <div style="font-size:12px;color:var(--muted)">Job ID <strong style="color:#23303f">268701</strong></div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <div class="dot" style="background:#49c46b"></div>
+                <div style="font-size:13px;color:var(--muted)">Active</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="job-stats" aria-hidden="true">
+            <div class="stat">
+              <div class="num">116</div>
+              <div class="muted" style="color:var(--muted);font-size:13px">Total Candidates</div>
+            </div>
+            <div class="stat">
+              <div class="num">116</div>
+              <div class="muted" style="color:var(--muted);font-size:13px">Active Candidates</div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div style="display:flex;gap:8px;align-items:center">
+              <div style="width:36px;height:36px;border-radius:10px;background:#f0f6ff;display:flex;align-items:center;justify-content:center">N</div>
+              <div style="font-size:13px;color:var(--muted)">Team: Nimesa</div>
+            </div>
+
+            <div>
+              <button class="add-btn">Add Candidates ▾</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="job-card" role="article" aria-labelledby="job-2-title">
+          <div class="job-top">
+            <div class="job-left">
+              <div class="job-avatar" style="background:linear-gradient(135deg,#b3e6ff,#b4ffd9)">CA</div>
+              <div class="job-meta">
+                <h3 id="job-2-title">Chartered Accountant (CA)</h3>
+                <p style="color:var(--muted)">Finance • Bengaluru, India • FULLTIME • Created on: 05 Aug, 2025</p>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+              <div style="font-size:12px;color:var(--muted)">Job ID <strong style="color:#23303f">264847</strong></div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <div class="dot" style="background:#49c46b"></div>
+                <div style="font-size:13px;color:var(--muted)">Active</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="job-stats" aria-hidden="true">
+            <div class="stat">
+              <div class="num">139</div>
+              <div class="muted" style="color:var(--muted);font-size:13px">Total Candidates</div>
+            </div>
+            <div class="stat">
+              <div class="num">139</div>
+              <div class="muted" style="color:var(--muted);font-size:13px">Active Candidates</div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div style="display:flex;gap:8px;align-items:center">
+              <div style="width:36px;height:36px;border-radius:10px;background:#fff0f6;display:flex;align-items:center;justify-content:center">N</div>
+              <div style="font-size:13px;color:var(--muted)">Team: Nimesa</div>
+            </div>
+
+            <div>
+              <button class="add-btn">Add Candidates ▾</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>
